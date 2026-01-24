@@ -1,103 +1,129 @@
-Plaza Onboarding Service is a Quarkus-based Java backend application optimized for GraalVM native-image deployment. It manages the end-to-end onboarding workflow for plazas and FASTag-related operations, providing ultra-fast startup times, low memory consumption, and cloud-native performance.
+🛣️ Plaza Onboarding Backend (Mock Project)
+📌 Overview
 
-The service is designed for high-throughput banking and financial systems, making it ideal for Kubernetes, containerized, and serverless environments.
+Plaza Onboarding Backend is a mock backend application developed to simulate plaza and FASTag onboarding workflows. The project exposes RESTful APIs for managing plaza details, lane configurations, and onboarding data, demonstrating backend development best practices.
 
-Tech Stack:
-Java
-Quarkus (Native Image)
-GraalVM
+This application is intended for learning, practice, and portfolio demonstration purposes and reflects real-world backend design used in banking and financial systems.
+
+🛠 Tech Stack
+
+Java 17
+
+Quarkus Framework
+
 RESTful APIs (JAX-RS)
-PostgreSQL
+
 Hibernate ORM with Panache
+
+PostgreSQL
+
 Maven
 
-Why Native Image?
-⚡ Startup in milliseconds
-🧠 Significantly reduced memory footprint
-☁️ Ideal for Kubernetes & Serverless
-🚀 Improved scalability under load
-🔐 Reduced attack surface
+✨ Features
 
-Key Features:
-🚀 High-performance Quarkus Native APIs
-🏦 Plaza & FASTag Onboarding Workflows
-🛣️ Lane Configuration & Validation
-🧩 Clean, Modular Architecture
-📦 Optimized for Cloud-native Deployments
+🛣️ Plaza onboarding management
 
+🚦 Lane configuration handling
 
-Architecture Overview:
-Clean / Layered Architecture
-Stateless REST services
-Reflection-safe entity & DTO design
-Centralized exception handling & logging
-Build-time optimized configuration
+📋 Fetch plaza and lane details
 
-Project Structure (High Level):
+❗ Global exception handling
+
+🧱 Clean layered architecture
+
+🧩 Architecture
+
+The application follows a clean layered architecture:
+
+Resource Layer – REST endpoints (JAX-RS)
+
+Service Layer – Business logic
+
+Repository Layer – Database access using Panache
+
+Entity / DTO Layer – Data models
+
+Exception Layer – Centralized error handling
+
+📁 Project Structure
 src/main/java/
-│── resource/          # JAX-RS REST endpoints
+│── resource/          # REST endpoints
 │── service/           # Business logic
 │── repository/        # Panache repositories
-│── entity/            # JPA entities (native-safe)
-│── dto/               # Request/Response DTOs
-│── config/            # Native & runtime configuration
+│── entity/            # JPA entities
+│── dto/               # Request & response DTOs
 │── exception/         # Global exception handling
-│── util/              # Utility classes
+│── PlazaApplication   # Application entry point
 
-src/main/resources/
-│── application.properties
-│── META-INF/
-│   └── native-image/  # Native image configuration (if required)
+🚀 Getting Started
+✅ Prerequisites
 
-Running the Application:
-Dev Mode
+Java 17+
+
+Maven
+
+PostgreSQL
+
+IDE (IntelliJ / VS Code)
+
+🗄 Database Setup
+
+Create PostgreSQL database:
+
+plaza_onboarding_db
+
+
+Update database credentials in:
+
+src/main/resources/application.properties
+
+▶ Run the Application (Dev Mode)
 mvn clean compile quarkus:dev
 
-JVM Mode (Standard)
+▶ Run the Application (Prod Mode)
 mvn clean package
 java -jar target/quarkus-app/quarkus-run.jar
 
+🔗 API Endpoints (Sample)
+Method	Endpoint	Description
+POST	/plazas	Create plaza onboarding
+GET	/plazas	Fetch all plazas
+GET	/plazas/{id}	Fetch plaza by ID
+POST	/plazas/{id}/lanes	Configure plaza lanes
+❗ Exception Handling
 
-Native Image Build:
-Prerequisites:
-GraalVM (Java 17+)
-Native Image installed
-Docker (optional)
+Centralized exception handling
 
-Build Native Executable
-mvn clean package -Pnative
+Meaningful HTTP status codes
 
+Standardized error response format
 
-Generated binary:
-target/plaza-onboarding-service-runner
-Run Native Executable:
-./target/plaza-onboarding-service-runner
+🎯 Purpose of This Project
 
-Native Build Using Docker (Recommended)
-mvn clean package -Pnative -Dquarkus.native.container-build=true
+Practice Quarkus backend development
 
-Configuration:
-Managed via application.properties
+Understand REST API design
 
-Ideal for:
-Microservices
-Serverless platforms
-High-throughput APIs
-Frontend Integration
+Demonstrate database integration
 
-Consumed by:
-Flutter-based Plaza Onboarding Application
-APIs are designed for low-latency, high-reliability communication.
+Serve as a mock plaza onboarding backend
 
+🔮 Future Enhancements
 
-Future Enhancements:
-🔐 Native-compatible JWT authentication
-📊 Metrics with Micrometer
-☁️ GraalVM native optimizations
-🧩 Event-driven integrations
+🔐 JWT-based authentication
 
-Author
+🧪 Unit & integration testing
+
+📊 OpenAPI / Swagger documentation
+
+⚡ Native image support with GraalVM
+
+👨‍💻 Author
 
 Subhash Chandra Bogam
-Java Backend Developer | Quarkus Native | Microservices
-🔗 LinkedIn: https://www.linkedin.com/in/bogam-subhash-chandra
+Java Backend Developer | Quarkus
+
+📝 Note
+
+This is a mock project created for learning and demonstration purposes only.
+It does not represent a production-ready plaza onboarding system.
